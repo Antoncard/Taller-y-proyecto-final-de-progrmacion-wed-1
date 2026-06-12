@@ -1,0 +1,55 @@
+<!-- navbar.component.html -->
+<!-- Navbar responsive de Bootstrap -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <!-- Logo/nombre de la app -->
+    <a class="navbar-brand" routerLink="/">🎬 CineExplorer</a>
+
+    <!-- Botón hamburguesa para móviles -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links de navegación -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      
+      <!-- CAMBIO AQUÍ: me-auto empuja el buscador hacia la derecha y deja los links a la izquierda -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">
+            Inicio
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/favorites"
+             routerLinkActive="active">
+            Favoritos
+            @if (cantidadFavoritas > 0) {
+              <span class="badge bg-danger ms-1">{{ cantidadFavoritas }}</span>
+            }
+          </a>
+        </li>
+      </ul>
+
+      <!-- El buscador ahora se acomoda automáticamente a la derecha gracias al me-auto del ul -->
+      <form class="d-flex" role="search">
+        <input
+          [formControl]="searchControl"
+          class="form-control me-2"
+          type="search"
+          placeholder="Buscar películas..."
+          aria-label="Buscar">
+      </form>
+      <!-- Agregar en navbar.html, dentro del navbar -->
+<button (click)="toggleTema()" class="btn btn-outline-light btn-sm ms-2">
+  <!-- Mostrar emoji según el tema actual -->
+  {{ temaActual === 'light' ? '🌙' : '☀️' }}
+</button>
+    </div>
+  </div>
+</nav>

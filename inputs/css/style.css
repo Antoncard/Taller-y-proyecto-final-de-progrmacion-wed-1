@@ -1,0 +1,15 @@
+/* Ajuste básico para que las imágenes de las tarjetas no se deformen */
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+/* Efecto simple al pasar el mouse */
+.card:hover {
+    transform: scale(1.02);
+}
