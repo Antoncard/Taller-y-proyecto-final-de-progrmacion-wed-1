@@ -1,50 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tipos de posicionamiento CSS</title>
+    <title>Tipos de Posicionamiento CSS</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="page">
-        <section class="hero">
-            <p class="eyebrow">CSS Layout</p>
-            <h1>Tipos de posicionamiento</h1>
-            <p class="subtitle">Cada tarjeta resume cómo funciona cada valor de <strong>position</strong> y dónde se usa.</p>
+
+    <div class="contenedor-principal">
+
+        <header>
+            <h1>Tipos de Posicionamiento en CSS</h1>
+            <p>
+                Ejemplos básicos de los diferentes valores de la propiedad
+                <strong>position</strong> en CSS.
+            </p>
+        </header>
+
+        <section class="tarjetas">
+
+            <div class="tarjeta">
+                <h2>Static</h2>
+
+                <div class="ejemplo">
+                    <div class="caja static">
+                        Static
+                    </div>
+                </div>
+
+                <p>
+                    Es el posicionamiento predeterminado. El elemento sigue el flujo normal de la página.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Relative</h2>
+
+                <div class="ejemplo">
+                    <div class="caja relative">
+                        Relative
+                    </div>
+                </div>
+
+                <p>
+                    Permite desplazar un elemento desde su posición original utilizando top, left, right o bottom.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Absolute</h2>
+
+                <div class="ejemplo contenedor-relative">
+                    <div class="caja absolute">
+                        Absolute
+                    </div>
+                </div>
+
+                <p>
+                    Se posiciona respecto al contenedor padre más cercano con una posición definida.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Fixed</h2>
+
+                <div class="ejemplo">
+                    <div class="caja fixed">
+                        Fixed
+                    </div>
+                </div>
+
+                <p>
+                    Permanece fija en la ventana del navegador incluso al hacer scroll.
+                </p>
+            </div>
+
+            <div class="tarjeta tarjeta-grande">
+                <h2>Sticky</h2>
+
+                <div class="scroll">
+                    <div class="espacio"></div>
+
+                    <div class="caja sticky">
+                        Sticky
+                    </div>
+
+                    <div class="espacio"></div>
+                </div>
+
+                <p>
+                    Funciona como relative hasta llegar a un punto específico donde se mantiene fija.
+                </p>
+            </div>
+
         </section>
 
-        <section class="cards" aria-label="Tipos de posicionamiento CSS">
-            <article class="card">
-                <span class="card__tag">static</span>
-                <h2>Posición por defecto</h2>
-                <p>El elemento sigue el flujo normal del documento. No se mueve con <em>top</em>, <em>right</em>, <em>bottom</em> ni <em>left</em>.</p>
-            </article>
+    </div>
 
-            <article class="card">
-                <span class="card__tag">relative</span>
-                <h2>Se mueve desde su lugar</h2>
-                <p>Se mantiene en el flujo, pero puedes desplazarlo visualmente respecto a su posición original sin sacar el espacio que ocupa.</p>
-            </article>
-
-            <article class="card">
-                <span class="card__tag">absolute</span>
-                <h2>Se posiciona respecto a un contenedor</h2>
-                <p>Sale del flujo normal y se coloca tomando como referencia el contenedor más cercano con posición definida.</p>
-            </article>
-
-            <article class="card">
-                <span class="card__tag">fixed</span>
-                <h2>Queda fijo en pantalla</h2>
-                <p>Permanece inmóvil aunque hagas scroll. Se usa mucho en barras, botones flotantes o avisos persistentes.</p>
-            </article>
-
-            <article class="card card--featured">
-                <span class="card__tag">sticky</span>
-                <h2>Se pega al hacer scroll</h2>
-                <p>Se comporta como relativo hasta que llega a un punto definido y entonces se queda fijo dentro de su contenedor.</p>
-            </article>
-        </section>
-    </main>
 </body>
 </html>
